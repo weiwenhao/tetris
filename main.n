@@ -424,7 +424,7 @@ fn resolve_lateral_movement():bool {
             for i32 i = 1; i < GRID_HORIZONTAL_SIZE - 1; i+=1 {
                 if grid[i][j] == GRIDSQUARE_MOVING {
                     // Check if we touch the left wall or there is a fixed piece on the left
-                    if (i-1 == 0) || (grid[i-1][j] == GRIDSQUARE_FULL) {
+                    if (i-1 == 0) || (grid[i-1][j] == GRIDSQUARE_FULL) || (grid[i-1][j] == GRIDSQUARE_BLOCK) {
                         collision = true
                     }
                 }
@@ -451,7 +451,7 @@ fn resolve_lateral_movement():bool {
             for i32 i = 1; i < GRID_HORIZONTAL_SIZE - 1; i+=1 {
                 if grid[i][j] == GRIDSQUARE_MOVING {
                     // Check if we touch the right wall or there is a fixed piece on the right
-                    if (i+1 == GRID_HORIZONTAL_SIZE - 1) || (grid[i+1][j] == GRIDSQUARE_FULL) {
+                    if (i+1 == GRID_HORIZONTAL_SIZE - 1) || (grid[i+1][j] == GRIDSQUARE_FULL) || (grid[i+1][j] == GRIDSQUARE_BLOCK) {
                         collision = true
                     }
                 }
@@ -482,6 +482,12 @@ fn resolve_turn_movement():bool {
     if ray.is_key_down(ray.KEY_UP) {
         i32 aux = 0
         var checker = false
+        
+        // Bounds check: ensure piece 4x4 area is within grid
+        if piece_position_x < 0 || piece_position_x + 3 >= GRID_HORIZONTAL_SIZE || 
+           piece_position_y < 0 || piece_position_y + 3 >= GRID_VERTICAL_SIZE {
+            return false
+        }
         
         // Check all rotation possibilities
         if (grid[piece_position_x + 3][piece_position_y] == GRIDSQUARE_MOVING) &&
@@ -699,6 +705,7 @@ fn delete_complete_lines():i32 {
 
 fn main() {
     logf('Game start')
+    println('grid', grid, &grid, 'piece', piece, &piece)
 
     // Initialization
     ray.init_window(screen_width, screen_height, 'classic game: tetris'.ref())
