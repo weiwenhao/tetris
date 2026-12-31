@@ -1,4 +1,4 @@
-Tetris game using [nature](https://github.com/nature-lang/nature) (>0.5.0) programming language + [raylib](https://www.raylib.com) library, macos platform only!
+Tetris game using [nax](https://github.com/naxlang/nax) programming language + [raylib](https://www.raylib.com) library, macos platform only!
 
 
 ### Preview
@@ -7,18 +7,18 @@ Tetris game using [nature](https://github.com/nature-lang/nature) (>0.5.0) progr
 
 ### Build
 
-1. install the https://github.com/nature-lang/nature nature compiler
+1. install the https://github.com/naxlang/nax nax compiler
 
 
 2. build and get the main binary
 
 ```sh
-nature build --ldflags '-framework IOKit -framework Cocoa' main.n
+nax build --ldflags '-framework IOKit -framework Cocoa' main.n
 ```
 
 3. Run the main binary
 ```sh
-. /main
+./main
 ```
 
 ### Guide
